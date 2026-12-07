@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "qstate-swap"
+version = "0.1.0"
+description = "Python client for qstate swap: best-price swap quotes and unsigned transactions across EVM, Solana, BTC and Tron, deposit addresses, post-quantum receipts. Revenue share for integrating projects."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Matthew Busel" }]
+keywords = ["swap", "dex", "aggregator", "crypto", "defi", "cross-chain", "bitcoin", "solana", "ethereum", "payments", "post-quantum"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.scripts]
+qstate-swap = "qstate_swap.__main__:main"
+
+[project.urls]
+Homepage = "https://qstate.tensorust.com/#swap"
+Source = "https://github.com/Mattbusel/qstate-swap-py"
+Changelog = "https://github.com/Mattbusel/qstate-swap-py/blob/main/CHANGELOG.md"
+API = "https://qstate.tensorust.com/api/swap"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/qstate_swap"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "CHANGELOG.md", "LICENSE", "README.md", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["UP006", "UP007", "UP035", "UP045"]
